@@ -1,0 +1,128 @@
+heizkreis lite fabrication checks (scripts/heizkreis_lite_fab.py)
+
+gerber zip: 14 files: heizkreis-lite-B_Cu.gbl, heizkreis-lite-B_Mask.gbs, heizkreis-lite-B_Paste.gbp, heizkreis-lite-B_Silkscreen.gbo, heizkreis-lite-Edge_Cuts.gm1, heizkreis-lite-F_Cu.gtl, heizkreis-lite-F_Mask.gts, heizkreis-lite-F_Paste.gtp, heizkreis-lite-F_Silkscreen.gto, heizkreis-lite-NPTH-drl_map.gbr, heizkreis-lite-NPTH.drl, heizkreis-lite-PTH-drl_map.gbr, heizkreis-lite-PTH.drl, heizkreis-lite-job.gbrjob
+CPL rows: 50 (all top side)
+BOM rows (SMD, assembled by JLCPCB): 17, parts 50
+THT rows (hand soldering): 1, parts 20: J11,J12,J13,J14,J15,J16,J17,J18,J19,J20,J21,J22,J23,J24,J25,J26,J27,J28,J29,J30 XH 3P
+rows without LCSC number: none
+CPL parts without a JLCPCB correction (offset 0): none
+
+parts cost per board at the price break for 5 boards (JLCPCB parts API, fab/jlc_parts/):
+ SMD:
+  C15850    10u 25V                      x1   $ 0.0221  $  0.022  base   stock 9364967
+  C16133    100u 6.3V                    x1   $ 0.2511  $  0.251  base   stock 312279
+  C14663    100n                         x2   $ 0.0051  $  0.010  base   stock 37331862
+  C19702    10u                          x1   $ 0.0099  $  0.010  base   stock 10185982
+  C15849    1u                           x1   $ 0.0087  $  0.009  base   stock 15013917
+  C2297     green                        x2   $ 0.0164  $  0.033  base   stock 3528528
+  C2500     BAV99                        x10  $ 0.0108  $  0.108  base   stock 1595028
+  C2927038  USB-TYPE-C-018               x1   $ 0.0634  $  0.063  expand stock 151435
+  C23186    5.1k                         x2   $ 0.0015  $  0.003  base   stock 14017197
+  C25804    10k                          x2   $ 0.0017  $  0.003  base   stock 45624062
+  C23179    470                          x2   $ 0.0020  $  0.004  base   stock 4506938
+  C23140    33                           x10  $ 0.0018  $  0.018  base   stock 3855519
+  C23162    4.7k                         x10  $ 0.0016  $  0.016  base   stock 18563009
+  C318884   RESET/BOOT                   x2   $ 0.0197  $  0.039  base   stock 378428
+  C2934560  ESP32-C3-WROOM-02-N4         x1   $ 3.0353  $  3.035  expand stock 8313
+  C6186     AMS1117-3.3                  x1   $ 0.2010  $  0.201  base   stock 769949
+  C7420376  SRV05-4                      x1   $ 0.0850  $  0.085  pref   stock 505298
+ THT:
+  C42391661 XH 3P                        x20  $ 0.0074  $  0.148  expand stock 213071
+  SMD $3.91 + THT $0.15 = $4.06 per board, without PCB, assembly and the $3.07 fee per extended part type and order
+  extended SMD types with feeder fee: 2 (C2927038, C2934560) = $6.14 per order, $1.23 per board at 5 boards
+
+assembly (Economic, top side): setup $8.18 + stencil $1.53 + 151 SMT joints per board x 5 x $0.0016 = $10.92
+total for 5 boards: parts $20.30 + feeder fees $6.14 + PCB $2.00 + assembly $10.92 = $39.35, $7.87 per board (no shipping, duties or taxes)
+
+tallest parts (STEP model height above the board top):
+  J30   JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical      7.0 mm
+  J1    USB_C_Receptacle_HRO_TYPE-C-31-M-12        3.3 mm
+  U1    ESP32-C3-WROOM-02                          3.2 mm
+  C2    CP_EIA-3528-21_Kemet-B                     2.1 mm
+
+through-hole pads open on the back inside x 12..90, y 8..51 (back silkscreen meme): none
+
+heizkreis-lite-NPTH.drl: metric, tools 0.65, 3.2 mm
+heizkreis-lite-PTH.drl: metric, tools 0.3, 0.3, 0.6, 0.95 mm
+holes in the drill files: 273 plated, 6 non-plated (board: 273, 6)
+outline: 8 segments, closed, 100.00 x 60.00 mm
+silkscreen: 651 items, thinnest line 0.15 mm, smallest text 1.00 mm high (JLCPCB: 0.15, 1.0)
+pour GND_F (GND): 11 piece(s), smallest 0.7 mm2, held by an SMD pad only: 1, by nothing: 0
+pour 3V3_LDO (+3V3): 1 piece(s), smallest 90.4 mm2, held by an SMD pad only: 0, by nothing: 0
+pour GND_B (GND): 1 piece(s), smallest 4735.6 mm2, held by an SMD pad only: 0, by nothing: 0
+
+JLCPCB footprint fit (gate G4): CPL rotation / Mid X,Y vs JLCPCB's own footprint on the board pads
+ref   LCSC      side    KiCad  CPL    rms mm   origin next rotation (rms)      fitted origin      verdict
+C1    C15850    Top         0    0     0.050    0.000 90 (0.950)               (23.100, 37.500)   ok
+C2    C16133    Top         0    0     0.320    0.000 90 (2.415)               (28.700, 37.300)   ok
+C5    C14663    Top        90   90     0.075    0.000 0 (0.775)                (9.750, 48.500)    ok
+C6    C19702    Top        90   90     0.075    0.000 0 (0.775)                (8.600, 11.500)    ok
+C7    C14663    Top        90   90     0.075    0.000 0 (0.775)                (10.300, 11.500)   ok
+C8    C15849    Top        90   90     0.075    0.000 0 (0.775)                (13.700, 11.500)   ok
+D1    C2297     Top         0    0     0.113    0.000 90 (1.408)               (62.000, 34.000)   ok
+D2    C2297     Top         0    0     0.113    0.000 90 (1.408)               (70.000, 34.000)   ok
+D51   C2500     Top        90  270     0.281    0.099 0 (1.828)                (20.250, 50.549)   ok
+D52   C2500     Top        90  270     0.281    0.099 0 (1.828)                (41.250, 50.549)   ok
+D53   C2500     Top        90  270     0.281    0.099 0 (1.828)                (62.250, 50.549)   ok
+D54   C2500     Top        90  270     0.281    0.099 0 (1.828)                (83.250, 50.549)   ok
+D55   C2500     Top         0  180     0.281    0.099 90 (1.828)               (89.349, 38.750)   ok
+D56   C2500     Top         0  180     0.281    0.099 90 (1.828)               (89.349, 17.750)   ok
+D57   C2500     Top       270   90     0.281    0.099 0 (1.828)                (79.750, 9.451)    ok
+D58   C2500     Top       270   90     0.281    0.099 0 (1.828)                (58.750, 9.451)    ok
+D59   C2500     Top       270   90     0.281    0.099 0 (1.828)                (37.750, 9.451)    ok
+D60   C2500     Top       270   90     0.281    0.099 0 (1.828)                (16.750, 9.451)    ok
+J1    C2927038  Top       270  270     0.116    0.028 180 (3.321)              (5.192, 44.500)    ok
+R1    C23186    Top        90   90     0.072    0.000 0 (0.825)                (11.450, 48.500)   ok
+R2    C23186    Top        90   90     0.072    0.000 0 (0.825)                (11.450, 40.500)   ok
+R3    C25804    Top        90   90     0.072    0.000 0 (0.825)                (12.000, 11.500)   ok
+R4    C25804    Top         0    0     0.072    0.000 90 (0.825)               (23.500, 14.000)   ok
+R6    C23179    Top         0    0     0.072    0.000 90 (0.825)               (62.000, 32.000)   ok
+R7    C23179    Top         0    0     0.072    0.000 90 (0.825)               (70.000, 32.000)   ok
+R51   C23140    Top        90   90     0.072    0.000 0 (0.825)                (17.500, 50.450)   ok
+R52   C23140    Top        90   90     0.072    0.000 0 (0.825)                (38.500, 50.450)   ok
+R53   C23140    Top        90   90     0.072    0.000 0 (0.825)                (59.500, 50.450)   ok
+R54   C23140    Top        90   90     0.072    0.000 0 (0.825)                (80.500, 50.450)   ok
+R55   C23140    Top         0    0     0.072    0.000 90 (0.825)               (89.250, 41.500)   ok
+R56   C23140    Top         0    0     0.072    0.000 90 (0.825)               (89.250, 20.500)   ok
+R57   C23140    Top        90   90     0.072    0.000 0 (0.825)                (82.500, 9.550)    ok
+R58   C23140    Top        90   90     0.072    0.000 0 (0.825)                (61.500, 9.550)    ok
+R59   C23140    Top        90   90     0.072    0.000 0 (0.825)                (40.500, 9.550)    ok
+R60   C23140    Top        90   90     0.072    0.000 0 (0.825)                (19.500, 9.550)    ok
+R61   C23162    Top        90   90     0.072    0.000 0 (0.825)                (15.900, 50.450)   ok
+R62   C23162    Top        90   90     0.072    0.000 0 (0.825)                (36.900, 50.450)   ok
+R63   C23162    Top        90   90     0.072    0.000 0 (0.825)                (57.900, 50.450)   ok
+R64   C23162    Top        90   90     0.072    0.000 0 (0.825)                (78.900, 50.450)   ok
+R65   C23162    Top         0    0     0.072    0.000 90 (0.825)               (89.250, 43.100)   ok
+R66   C23162    Top         0    0     0.072    0.000 90 (0.825)               (89.250, 22.100)   ok
+R67   C23162    Top        90   90     0.072    0.000 0 (0.825)                (84.100, 9.550)    ok
+R68   C23162    Top        90   90     0.072    0.000 0 (0.825)                (63.100, 9.550)    ok
+R69   C23162    Top        90   90     0.072    0.000 0 (0.825)                (42.100, 9.550)    ok
+R70   C23162    Top        90   90     0.072    0.000 0 (0.825)                (21.100, 9.550)    ok
+SW1   C318884   Top         0    0     0.025    0.000 90 (1.609)               (27.000, 21.000)   ok
+SW2   C318884   Top         0    0     0.025    0.000 90 (1.609)               (34.500, 21.000)   ok
+U1    C2934560  Top        90   90     0.000    0.000 180 (13.532)             (13.500, 23.000)   ok
+U2    C6186     Top         0  180     0.156    0.090 90 (3.568)               (26.410, 43.500)   ok
+U3    C7420376  Top       180   90     0.062    0.000 180 (1.984)              (11.600, 44.650)   ok
+
+pin-1 / polarity prediction for the JLCPCB assembly preview (board position; direction from the part centre)
+ref   side   feature                            at (x, y)        top view    bottom view
+C2    Top    + (pad 1)                          ( 27.16,  37.30) west        east
+D1    Top    cathode (pad 1)                    ( 61.06,  34.00) west        east
+D2    Top    cathode (pad 1)                    ( 69.06,  34.00) west        east
+D51   Top    pin 1                              ( 19.30,  49.51) south-west  south-east
+D52   Top    pin 1                              ( 40.30,  49.51) south-west  south-east
+D53   Top    pin 1                              ( 61.30,  49.51) south-west  south-east
+D54   Top    pin 1                              ( 82.30,  49.51) south-west  south-east
+D55   Top    pin 1                              ( 88.31,  39.70) north-west  north-east
+D56   Top    pin 1                              ( 88.31,  18.70) north-west  north-east
+D57   Top    pin 1                              ( 80.70,  10.49) north-east  north-west
+D58   Top    pin 1                              ( 59.70,  10.49) north-east  north-west
+D59   Top    pin 1                              ( 38.70,  10.49) north-east  north-west
+D60   Top    pin 1                              ( 17.70,  10.49) north-east  north-west
+J1    Top    pad A1 (GND, end of the SMD row)   (  7.70,  47.75) north-east  north-west
+U1    Top    pin 1                              (  7.50,  14.25) south-west  south-east
+U2    Top    pin 1                              ( 23.35,  45.80) north-west  north-east
+U3    Top    pin 1                              ( 12.74,  43.70) south-east  south-west
+JLCPCB fit problems: none
+
+PROBLEMS: none

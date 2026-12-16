@@ -1,0 +1,15 @@
+(version 1)
+
+# heizkreis lite design rules.  No mains on this board: only the JLCPCB 2-layer limits from heizkreis-lite.kicad_pro,
+# one rule that keeps the 1-Wire tracks away from the USB data pair and one for JLCPCB's ring around plated holes.
+
+# JLCPCB: annular ring of a plated component hole 0.18 mm at least, 0.25 mm recommended (vias and the
+# module's 0.3 mm thermal vias: 0.15 mm, project rule).
+(rule "pth_annular_ring"
+    (condition "A.Type == 'pad' && A.isPlated() && A.Hole_Size_X > 0.4mm")
+    (constraint annular_width (min 0.2mm)))
+
+# 1-Wire tracks and vias at least 1 mm from the USB D+/D- tracks, outside the ESP32 module's courtyard.
+(rule "onewire_usb_distance"
+    (condition "A.NetClass == 'ONEWIRE' && B.NetClass == 'USB' && A.Type != 'pad' && B.Type != 'pad' && !A.intersectsCourtyard('U1') && !B.intersectsCourtyard('U1')")
+    (constraint clearance (min 1.0mm)))
